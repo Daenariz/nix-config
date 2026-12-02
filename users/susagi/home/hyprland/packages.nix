@@ -9,7 +9,7 @@ with pkgs;
   klayout
   ngspice
   xschem
-  ltspice
+  # ltspice
   tigervnc
 ]
 ++
@@ -23,9 +23,10 @@ with pkgs;
 ++
   # testing
   [
-  ### for latex rendering in libreoffice, wasn't working
+    ### for latex rendering in libreoffice, wasn't working
     # libreoffice-fresh
     # texmaths
+    kicad
     discord
     # (logseq.override { electron = electron_39; })
     logseq

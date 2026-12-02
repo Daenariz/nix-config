@@ -10,7 +10,7 @@ let
   subdomain = cfg.reverseProxy.subdomain;
   fqdn = if (cfg.reverseProxy.enable && subdomain != "") then "${subdomain}.${domain}" else domain;
 
-  package = pkgs.nextcloud32;
+  package = pkgs.nextcloud33;
 
   inherit (lib)
     mkDefault
@@ -85,10 +85,6 @@ in
       };
       secretFile = mkIf cfg.mailIntegration.enable config.sops.templates."nextcloud".path;
     };
-
-    nixpkgs.config.permittedInsecurePackages = [
-      "nextcloud-31.0.7"
-    ];
 
     services.nginx.virtualHosts = mkIf cfg.reverseProxy.enable {
       "${cfg.hostName}" = mkVirtualHost {

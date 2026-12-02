@@ -84,10 +84,10 @@ let
     // cfg.instances;
 
   # Service prefix: "default" instance keeps old naming for backward compat
-  servicePrefix = name:
-    if name == "default" then "nextcloud-sync" else "nextcloud-sync-${name}";
+  servicePrefix = name: if name == "default" then "nextcloud-sync" else "nextcloud-sync-${name}";
 
-  makeUserServices = acc: instanceName:
+  makeUserServices =
+    acc: instanceName:
     let
       inst = allInstances.${instanceName};
       prefix = servicePrefix instanceName;
@@ -114,7 +114,8 @@ let
       }
     ) acc inst.connections;
 
-  makeUserTimers = acc: instanceName:
+  makeUserTimers =
+    acc: instanceName:
     let
       inst = allInstances.${instanceName};
       prefix = servicePrefix instanceName;
@@ -137,7 +138,8 @@ let
       }
     ) acc inst.connections;
 
-  allServiceNames = builtins.concatMap (instanceName:
+  allServiceNames = builtins.concatMap (
+    instanceName:
     let
       inst = allInstances.${instanceName};
       prefix = servicePrefix instanceName;

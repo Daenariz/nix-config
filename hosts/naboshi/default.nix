@@ -7,7 +7,7 @@
   ...
 }:
 {
-  imports = [
+ imports = [
     inputs.synix.nixosModules.common
     inputs.synix.nixosModules.device.laptop
     inputs.synix.nixosModules.normalUsers
@@ -23,7 +23,7 @@
 
     ./boot.nix
     ./hardware.nix
-    ./postgres.nix
+    # ./postgres.nix
     ./packages.nix
     ./networking.nix
     ./kbdrate.nix
@@ -59,6 +59,12 @@
 
   # services.print-server.enable = true;
   # services.print-server.openFirewall = true;
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = lib.mkForce "--delete-older-than 60d";
+  };
 
   nixpkgs.config.allowUnfreePredicate =
     pkg:
