@@ -93,12 +93,6 @@ in
             "${config.xdg.cacheHome}/playwright-mcp"
           ];
         };
-        searx = {
-          command = getExe pkgs.synix.mcp-searxng;
-          env = {
-            SEARXNG_URL = "https://srx.sid.ovh";
-          };
-        };
       };
     };
 
