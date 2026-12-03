@@ -15,7 +15,6 @@
     inputs.synix.nixosModules.openssh
     # inputs.synix.nixosModules.sops
     inputs.synix.nixosModules.virtualisation
-    inputs.synix.nixosModules.print-server
     #     outputs.nixosModules.postgresql
     # inputs.riichi-club.nixosModules.riichi-club
 
@@ -56,9 +55,6 @@
     localNetworkGameTransfers.openFirewall = true;
     # gamescopeSession.enable = true;
   };
-
-  # services.print-server.enable = true;
-  # services.print-server.openFirewall = true;
 
   nix.gc = {
     automatic = true;
