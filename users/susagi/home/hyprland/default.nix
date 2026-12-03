@@ -17,7 +17,7 @@
     ./ssh.nix
     ./opencode.nix
   ];
-programs.mpv.enable = lib.mkForce false;
+  programs.mpv.enable = lib.mkForce false;
   # for bypassing the error message
   programs.rbw.settings.email = "test@example.com";
 

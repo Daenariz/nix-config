@@ -7,7 +7,7 @@
   ...
 }:
 {
- imports = [
+  imports = [
     inputs.synix.nixosModules.common
     inputs.synix.nixosModules.device.laptop
     inputs.synix.nixosModules.normalUsers

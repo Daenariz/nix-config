@@ -26,7 +26,7 @@ with pkgs;
     ### for latex rendering in libreoffice, wasn't working
     # libreoffice-fresh
     # texmaths
-    kicad
+    # kicad
     discord
     # (logseq.override { electron = electron_39; })
     logseq

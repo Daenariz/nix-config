@@ -21,7 +21,7 @@ in
             "/nix/store/**" = "allow";
           };
         };
-        model = "deepseek/deepseek-v4-pro";
+        model = "deepseek/deepseek-v4.1-flash-1017";
         provider = {
           openrouter = {
             name = "Openrouter";
@@ -31,14 +31,14 @@ in
               apiKey = "{env:OPENROUTER_KEY}";
             };
             models = {
-              "deepseek/deepseek-v4-flash" = {
-                name = "DeepSeek V4 Flash";
+              "deepseek/deepseek-v4.1-flash-1017" = {
+                name = "DeepSeek V4.1 Flash";
                 tool_call = true;
               };
-              "deepseek/deepseek-v4-pro" = {
-                name = "DeepSeek V4 Pro";
-                tool_call = true;
-              };
+              # "deepseek/deepseek-v4-pro" = {
+              #   name = "DeepSeek V4 Pro";
+              #   tool_call = true;
+              # };
             };
           };
           gwdg = {
