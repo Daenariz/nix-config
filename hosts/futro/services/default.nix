@@ -3,6 +3,7 @@
     ./raid.nix
     # ./dns.nix
     ./nginx.nix
+    ./donetick.nix
     ./tailscale.nix
     ./matrix-synapse.nix
     ./nextcloud.nix
