@@ -80,7 +80,15 @@
       # formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
       inherit (inputs.synix) formatter;
 
-      packages = forAllSystems (system: import ./pkgs nixpkgs.legacyPackages.${system});
+      packages = forAllSystems (
+        system:
+        import ./pkgs (
+          import nixpkgs {
+            inherit system;
+            config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "steam-unwrapped";
+          }
+        )
+      );
 
       overlays = import ./overlays { inherit inputs; };
 
