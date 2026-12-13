@@ -28,6 +28,9 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
+    deploy-rs.url = "github:serokell/deploy-rs/v1.0.0";
+    deploy-rs.inputs.nixpkgs.follows = "nixpkgs";
+
     stylix.url = "github:danth/stylix/release-26.05";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -50,6 +53,7 @@
       nixpkgs,
       home-manager,
       riichi-club,
+      deploy-rs,
       ...
     }@inputs:
     let
@@ -76,7 +80,15 @@
       # formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
       inherit (inputs.synix) formatter;
 
-      packages = forAllSystems (system: import ./pkgs nixpkgs.legacyPackages.${system});
+      packages = forAllSystems (
+        system:
+        import ./pkgs (
+          import nixpkgs {
+            inherit system;
+            config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "steam-unwrapped";
+          }
+        )
+      );
 
       overlays = import ./overlays { inherit inputs; };
 
@@ -167,5 +179,21 @@
           ];
         };
       };
+
+      deploy.nodes.futro = {
+        hostname = "futro-tail";
+        sshUser = "susagi";
+        sshOpts = [
+          "-p"
+          "30715"
+        ];
+        interactiveSudo = true;
+        profiles.system = {
+          user = "root";
+          path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.futro;
+        };
+      };
+
+      checks = builtins.mapAttrs (_: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
     };
 }

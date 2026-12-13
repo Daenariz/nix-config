@@ -1,5 +1,6 @@
 {
   common = import ./common;
+  donetick = import ./donetick;
   nextcloud = import ./nextcloud;
   postgresql = import ./postgresql;
   vaultwarden = import ./vaultwarden;
