@@ -50,8 +50,54 @@ in
               apiKey = "{env:GWDG_KEY}";
             };
             models = {
-              "qwen3.6-27b" = {
-                name = "Qwen 3.6 27B";
+              "deepseek-v4.1-flash-1017" = {
+                name = "DeepSeek V4.1 Flash";
+                tool_call = true;
+              };
+              "glm-5.3-flash" = {
+                name = "GLM 5.3 Flash";
+                tool_call = true;
+              };
+            };
+          };
+          kiconnect = {
+            name = "KIConnect NRW";
+            # npm = "@ai-sdk/openai-compatible";
+            options = {
+              baseURL = "https://chat.kiconnect.nrw/api/v1";
+              apiKey = "{env:KICONNECT_KEY}";
+            };
+            models = {
+              "gemma-4-31b-it" = {
+                name = "Gemma 4 31B IT";
+                tool_call = true;
+              };
+              "glm-5.3-flash" = {
+                name = "GLM 5.3 Flash";
+                tool_call = true;
+              };
+              "mistralai-mistral-small-4-119b-2603" = {
+                name = "Mistral Small 4 119B";
+                tool_call = true;
+              };
+              "openai-gpt-5.6-luna" = {
+                name = "GPT-5.6 Luna";
+                tool_call = true;
+              };
+              "openai-gpt-5.6-sol" = {
+                name = "GPT-5.6 Sol";
+                tool_call = true;
+              };
+              "qwen3.5-397b-a17b" = {
+                name = "Qwen 3.5 397B A17B";
+                tool_call = true;
+              };
+              "qwen3.8-27b" = {
+                name = "Qwen 3.8 27B";
+                tool_call = true;
+              };
+              "qwen3-omni-30b-a3b-instruct" = {
+                name = "Qwen3 Omni 30B A3B Instruct";
                 tool_call = true;
               };
             };
@@ -99,6 +145,7 @@ in
     zsh.initContent = ''
       source ${config.sops.templates.openrouter-env.path}
       source ${config.sops.templates.gwdg-env.path}
+      source ${config.sops.templates.kiconnect-env.path}
     '';
   };
 
@@ -111,6 +158,11 @@ in
     secrets.gwdg-api-key = { };
     templates.gwdg-env.content = ''
       export GWDG_KEY=${config.sops.placeholder.gwdg-api-key}
+    '';
+
+    secrets.kiconnect-api-key = { };
+    templates.kiconnect-env.content = ''
+      export KICONNECT_KEY=${config.sops.placeholder.kiconnect-api-key}
     '';
 
     # secrets.-api-key = { };
