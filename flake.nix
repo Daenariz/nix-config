@@ -109,12 +109,7 @@
         naboshi = mkNixosConfiguration "x86_64-linux" [ ./hosts/naboshi ];
         futro = mkNixosConfiguration "x86_64-linux" [ ./hosts/futro ];
         kitsunebi = mkNixosConfiguration "x86_64-linux" [ ./hosts/kitsunebi ];
-        # kyoujin = nixpkgs.lib.nixosSystem {
-        #   specialArgs = {
-        #     inherit inputs outputs;
-        #   };
-        #   modules = [ ./hosts/kyoujin ];
-        # };
+        kyoujin = mkNixosConfiguration "x86_64-linux" [ ./hosts/kyoujin ];
         # kitsunebi = nixpkgs.lib.nixosSystem {
         #   specialArgs = {
         #     inherit inputs outputs;
@@ -191,6 +186,20 @@
         profiles.system = {
           user = "root";
           path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.futro;
+        };
+      };
+
+      deploy.nodes.kyoujin = {
+        hostname = "192.168.178.107";
+        sshUser = "susagi";
+        sshOpts = [
+          "-p"
+          "2299"
+        ];
+        interactiveSudo = true;
+        profiles.system = {
+          user = "root";
+          path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.kyoujin;
         };
       };
 
