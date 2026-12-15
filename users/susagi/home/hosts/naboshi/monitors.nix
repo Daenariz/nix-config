@@ -8,7 +8,7 @@
   monitor = eDP-1, 1920x1200@60, 0x0, 1.25
   monitor = desc:Dell Inc. DELL P2412H TTMDG1932DKU, 1920x1080@60, -1080x-500, 1, transform, 1
   monitor = desc:Dell Inc. DELL P2312H D7C74274GHWL, 1920x1080@60, 1536x-500, 1, transform, 1
-  monitor = desc:Fujitsu Siemens Computers GmbH B24T-7 LED PG YV6K204146, 1920x1080@60, -1080x0, 1, transform, 1
+  monitor = desc:Fujitsu Siemens Computers GmbH B24T-7 LED PG YV6K204146, 1920x1080@60, 1536x-800, 1, transform, 1
   monitor = desc:Dell Inc. DELL S2721HGF 89M8123, 1920x1080@120, auto-up, 1, transform, 0
   monitor = desc:LG Electronics LG ULTRAWIDE 412NTBK1T781, 3440x1440@49.95, -860x-1440, 1, transform, 0
 

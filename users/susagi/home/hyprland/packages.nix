@@ -1,5 +1,6 @@
 {
   pkgs,
+  inputs,
   ...
 }:
 with pkgs;
@@ -50,6 +51,7 @@ with pkgs;
 ++
   # dev
   [
+    inputs.deploy-rs.packages.${pkgs.system}.deploy-rs
     rpi-imager
     local.plecs
     platformio

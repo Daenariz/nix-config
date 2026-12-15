@@ -30,6 +30,7 @@
     pkg:
     builtins.elem (lib.getName pkg) [
       "nvidia-x11"
+      "nvidia-kernel-modules"
       "cuda_cudart"
       "cuda_nvcc"
       "cuda_cccl"
@@ -59,6 +60,7 @@
     enable = true;
     tailnets = {
       personal = {
+        default = true;
         loginServer = "https://head.negitorodon.de";
         authKeyFile = config.sops.secrets."tailscale/auth-key".path;
         enableSSH = true;
