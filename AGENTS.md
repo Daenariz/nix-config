@@ -44,6 +44,10 @@ home-manager switch --flake .#USER@HOST
   git fetch --all && git pull origin client
   ```
 - Branch naming: `feat/` or `feature/` prefix (e.g. `feature/forgejo-runner-futro`).
+- **Never switch branches in the shared checkout** while other agents may be working; switch to a separate worktree instead, one branch per agent:
+  ```bash
+  git worktree add ../nixos-<agent> -b feature/<agent> origin/client
+  ```
 
 ## Module Conventions
 
