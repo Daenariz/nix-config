@@ -56,6 +56,20 @@ in
               };
             };
           };
+          kiconnect = {
+            name = "KIConnect NRW";
+            # npm = "@ai-sdk/openai-compatible";
+            options = {
+              baseURL = "https://chat.kiconnect.nrw/api/v1";
+              apiKey = "{env:KICONNECT_KEY}";
+            };
+            models = {
+              "TODO-model-id" = {
+                name = "TODO Modell";
+                tool_call = true;
+              };
+            };
+          };
         };
       };
     };
@@ -99,6 +113,7 @@ in
     zsh.initContent = ''
       source ${config.sops.templates.openrouter-env.path}
       source ${config.sops.templates.gwdg-env.path}
+      source ${config.sops.templates.kiconnect-env.path}
     '';
   };
 
@@ -111,6 +126,11 @@ in
     secrets.gwdg-api-key = { };
     templates.gwdg-env.content = ''
       export GWDG_KEY=${config.sops.placeholder.gwdg-api-key}
+    '';
+
+    secrets.kiconnect-api-key = { };
+    templates.kiconnect-env.content = ''
+      export KICONNECT_KEY=${config.sops.placeholder.kiconnect-api-key}
     '';
 
     # secrets.-api-key = { };
