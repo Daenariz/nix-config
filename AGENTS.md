@@ -56,6 +56,12 @@ home-manager switch --flake .#USER@HOST
 - **Per-host modules** (hardware, boot, packages, services) are kept inside each `hosts/<name>/` directory.
 - **Secrets** are managed via [sops-nix](https://github.com/Mic92/sops-nix). Each host has `hosts/<name>/secrets/secrets.yaml` encrypted with age keys. Home-manager secrets are at `users/susagi/home/secrets/secrets.yaml`.
 
+## Second Brain (Logseq)
+
+- Persönliche Notizen liegen im Graph `~/Documents/logseq` (privates Forgejo-Repo, **nicht** Teil dieses Repos).
+- Nach abgeschlossener, wissenswerter Arbeit den Skill `logseq-second-brain` laden: Journal-Eintrag plus passende Projektseite, append-only, deutsch.
+- Im Graph niemals Secrets, Keys oder Tokens notieren.
+
 ## CRITICAL: Never decrypt SOPS secrets in tool output
 
 **Incident 2026-07-21**: A previous session leaked plaintext secrets into tool output by running `sops --decrypt` without redirecting to `/dev/null` or filtering the output. This resulted in API keys, passwords, and tokens being exposed in the opencode session context and on disk at `~/.local/share/opencode/tool-output/`.

@@ -13,12 +13,16 @@ in
     opencode = {
       enable = true;
       enableMcpIntegration = config.programs.mcp.enable;
+      skills = {
+        logseq-second-brain = ./skills/logseq-second-brain;
+      };
       settings = {
         autoshare = false;
         autoupdate = false;
         permission = {
           external_directory = {
             "/nix/store/**" = "allow";
+            "/home/susagi/Documents/logseq/**" = "allow";
           };
         };
         model = "deepseek/deepseek-v4.1-flash-1017";
