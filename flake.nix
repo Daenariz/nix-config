@@ -203,6 +203,20 @@
         };
       };
 
-      checks = builtins.mapAttrs (_: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
+      checks =
+        let
+          schemaOnlyDeploy = self.deploy // {
+            nodes = builtins.mapAttrs (
+              _: node:
+              node
+              // {
+                profiles = builtins.mapAttrs (_: profile: profile // { path = "/"; }) node.profiles;
+              }
+            ) self.deploy.nodes;
+          };
+        in
+        builtins.mapAttrs (_: deployLib: {
+          deploy-schema = (deployLib.deployChecks schemaOnlyDeploy).deploy-schema;
+        }) deploy-rs.lib;
     };
 }
