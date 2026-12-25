@@ -30,6 +30,15 @@
     };
   };
 
+  services.mautrix-whatsapp.settings = {
+    bridge.relay = {
+      enabled = true;
+      admin_only = true;
+      allow_bridge = true;
+    };
+    bridge.permissions."@hermes:${config.networking.domain}" = "relay";
+  };
+
   # TLS terminated on edge
   services.nginx.virtualHosts."${config.networking.domain}" = {
     enableACME = lib.mkForce false;
